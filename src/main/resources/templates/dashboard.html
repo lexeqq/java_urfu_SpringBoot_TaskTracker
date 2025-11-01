@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Task Tracker - Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" th:href="@{/dashboard}">Task Tracker</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/addTaskForm}">Добавить задачу</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/about}">О разработчике</a>
+                </li>
+                <li th:if="${isAdmin}" class="nav-item">
+                    <a class="nav-link" th:href="@{/users}">Пользователи</a>
+                </li>
+            </ul>
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <span class="navbar-text me-3">Привет, <span th:text="${currentUser.firstName}"></span>!</span>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/logout}">Выйти</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <h2>Мои задачи</h2>
+
+    <div th:if="${param.success}" class="alert alert-success">
+        Задача успешно сохранена!
+    </div>
+    <div th:if="${param.error}" class="alert alert-danger">
+        Ошибка доступа или задача не найдена
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+            <tr>
+                <th>Статус</th>
+                <th>Название</th>
+                <th>Описание</th>
+                <th>Дата создания</th>
+                <th>Срок выполнения</th>
+                <th th:if="${isAdmin}">Пользователь</th>
+                <th>Действия</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="task : ${tasks}">
+                <td>
+                    <form th:action="@{/toggleTaskCompletion}" method="post" style="display: inline;">
+                        <input type="hidden" name="taskId" th:value="${task.id}">
+                        <button type="submit" class="btn btn-sm"
+                                th:classappend="${task.completed} ? 'btn-success' : 'btn-warning'">
+                            <span th:text="${task.completed} ? '✓' : '⏳'"></span>
+                        </button>
+                    </form>
+                </td>
+                <td th:text="${task.title}"></td>
+                <td th:text="${task.description}"></td>
+                <td th:text="${#temporals.format(task.createdDate, 'dd.MM.yyyy HH:mm')}"></td>
+                <td th:text="${#temporals.format(task.dueDate, 'dd.MM.yyyy')}"></td>
+                <td th:if="${isAdmin}" th:text="${task.userFullName}"></td>
+                <td>
+                    <a th:href="@{/showUpdateTaskForm(taskId=${task.id})}" class="btn btn-info btn-sm">Изменить</a>
+                    <a th:href="@{/deleteTask(taskId=${task.id})}"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Удалить задачу?')">Удалить</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

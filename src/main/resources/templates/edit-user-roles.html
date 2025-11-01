@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Редактирование ролей пользователя</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" th:href="@{/dashboard}">Task Tracker</a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/dashboard}">Главная</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/about}">О разработчике</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/users}">Пользователи</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-md-8 offset-md-2">
+      <div class="card">
+        <div class="card-header">
+          <h4 class="card-title mb-0">Редактирование ролей пользователя</h4>
+        </div>
+        <div class="card-body">
+          <div class="mb-3">
+            <h5 th:text="${user.firstName + ' ' + user.lastName}"></h5>
+            <p class="text-muted" th:text="${user.email}"></p>
+          </div>
+
+          <div th:if="${param.success}" class="alert alert-success">
+            Роли пользователя успешно обновлены!
+          </div>
+          <div th:if="${param.error}" class="alert alert-danger">
+            Произошла ошибка при обновлении ролей.
+          </div>
+
+          <form th:action="@{/user/{id}/update-roles(id=${user.id})}" method="post">
+            <div class="mb-3">
+              <label class="form-label fw-bold">Доступные роли:</label>
+              <div th:each="role : ${allRoles}" class="form-check">
+                <input class="form-check-input"
+                       type="checkbox"
+                       th:id="${'role_' + role}"
+                       th:value="${role}"
+                       name="roles"
+                       th:checked="${currentRoles.contains(role)}">
+                <label class="form-check-label" th:for="${'role_' + role}" th:text="${role}"></label>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+              <a th:href="@{/users}" class="btn btn-secondary">Отмена</a>
+            </div>
+          </form>
+
+          <div class="mt-4">
+            <h6>Текущие роли пользователя:</h6>
+            <div th:if="${not currentRoles.empty}">
+                            <span th:each="role : ${currentRoles}"
+                                  class="badge bg-primary me-1"
+                                  th:text="${role}"></span>
+            </div>
+            <div th:if="${currentRoles.empty}" class="text-muted">
+              У пользователя нет назначенных ролей
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Задачи пользователя</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" th:href="@{/dashboard}">Task Tracker</a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/dashboard}">Главная</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/about}">О разработчике</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/users}">Пользователи</a>
+        </li>
+      </ul>
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/logout}">Выйти</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <h2>Задачи пользователя: <span th:text="${user.firstName + ' ' + user.lastName}"></span></h2>
+
+  <div class="table-responsive">
+    <table class="table table-striped">
+      <thead>
+      <tr>
+        <th>Статус</th>
+        <th>Название</th>
+        <th>Описание</th>
+        <th>Дата создания</th>
+        <th>Срок выполнения</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="task : ${tasks}">
+        <td>
+          <span th:if="${task.completed}" class="badge bg-success">Выполнено</span>
+          <span th:unless="${task.completed}" class="badge bg-warning">В процессе</span>
+        </td>
+        <td th:text="${task.title}"></td>
+        <td th:text="${task.description}"></td>
+        <td th:text="${#temporals.format(task.createdDate, 'dd.MM.yyyy HH:mm')}"></td>
+        <td th:text="${#temporals.format(task.dueDate, 'dd.MM.yyyy')}"></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <a th:href="@{/users}" class="btn btn-secondary">Назад к списку пользователей</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>О разработчике - Task Tracker</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .developer-card {
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    .developer-photo {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 20px;
+        border: 4px solid #007bff;
+    }
+    .feature-list {
+        text-align: left;
+        margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" th:href="@{/dashboard}">Task Tracker</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/dashboard}">Главная</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/about}">О разработчике</a>
+        </li>
+        <!-- Для администратора -->
+        <li th:if="${#authorization.expression('hasRole(''ROLE_ADMIN'')')}" class="nav-item">
+          <a class="nav-link" th:href="@{/users}">Пользователи</a>
+        </li>
+      </ul>
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/logout}">Выйти</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card developer-card">
+        <div class="card-header bg-primary text-white">
+          <h3 class="text-center mb-0">О разработчике</h3>
+        </div>
+        <div class="card-body text-center">
+
+          <h4 class="card-title">Веб-приложение Task Tracker</h4>
+          <p class="lead">Разработано студентом группы <strong>РИЗ-240938у</strong></p>
+          <p class="h5"><strong>Зумарев Алексей Валерьевич</strong></p>
+
+          <hr>
+
+          <div class="feature-list">
+            <h5>О проекте:</h5>
+            <ul class="list-unstyled">
+              <li>✅ Система управления задачами с дедлайнами</li>
+              <li>✅ Авторизация и аутентификация пользователей</li>
+              <li>✅ Разграничение прав доступа (USER/ADMIN)</li>
+              <li>✅ CRUD операции для задач</li>
+              <li>✅ Административная панель</li>
+              <li>✅ Управление ролями пользователей</li>
+              <li>✅ База данных H2 с сохранением состояния</li>
+            </ul>
+          </div>
+
+          <div class="mt-4">
+            <h6>Технологии использованные в проекте:</h6>
+            <div class="d-flex flex-wrap justify-content-center gap-2 mt-2">
+              <span class="badge bg-primary">Java</span>
+              <span class="badge bg-success">Spring Boot</span>
+              <span class="badge bg-info">Spring Security</span>
+              <span class="badge bg-warning">Hibernate JPA</span>
+              <span class="badge bg-secondary">H2 Database</span>
+              <span class="badge bg-dark">Thymeleaf</span>
+              <span class="badge bg-danger">Bootstrap 5</span>
+              <span class="badge bg-success">Maven</span>
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <p class="text-muted">
+              <small>Проект разработан в рамках дисциплины "Технологии программирования"</small>
+            </p>
+          </div>
+        </div>
+        <div class="card-footer text-center">
+          <a th:href="@{/dashboard}" class="btn btn-primary">Вернуться к приложению</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
